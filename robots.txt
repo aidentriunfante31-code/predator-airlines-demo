@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://aidentriunfante31-code.github.io/predator-airlines-demo/sitemap.xml

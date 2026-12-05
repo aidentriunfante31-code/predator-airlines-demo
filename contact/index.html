@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book or charter | Predator Airlines</title>
+<meta name="description" content="Request a suite on one of six night routes, or ask for a quote to charter the whole A350-1000 for a night.">
+<link rel="canonical" href="https://aidentriunfante31-code.github.io/predator-airlines-demo/contact/">
+<meta name="theme-color" content="#060607">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Predator Airlines">
+<meta property="og:title" content="Book or charter | Predator Airlines">
+<meta property="og:description" content="Request a suite on one of six night routes, or ask for a quote to charter the whole A350-1000 for a night.">
+<meta property="og:url" content="https://aidentriunfante31-code.github.io/predator-airlines-demo/contact/">
+<meta property="og:image" content="https://aidentriunfante31-code.github.io/predator-airlines-demo/assets/img/runway-1200.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/archivo-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../styles.css">
+<script>try{var s=sessionStorage,d=document.documentElement;if(s.getItem("pa-pt")){d.classList.add("pt-arrive","no-intro");s.removeItem("pa-pt")}}catch(e){}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://aidentriunfante31-code.github.io/predator-airlines-demo/"}, {"@type": "ListItem", "position": 2, "name": "Contact", "item": "https://aidentriunfante31-code.github.io/predator-airlines-demo/contact/"}]}</script>
+</head>
+<body class="p-contact">
+<a class="skip" href="#main">Skip to content</a>
+<div class="pt" aria-hidden="true"><img src="../assets/img/plane-shadow-900.webp" alt="" width="900" height="1002"></div>
+
+<header class="nav">
+  <a class="brand" href="../" aria-label="Predator Airlines, home"><svg class="mark" viewBox="0 0 40 24" aria-hidden="true"><path d="M1 12C8 2.5 32 2.5 39 12 32 21.5 8 21.5 1 12Z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M20 4.2c2.1 2.3 2.1 13.3 0 15.6-2.1-2.3-2.1-13.3 0-15.6Z" fill="var(--amber)"/></svg><span>Predator</span></a>
+  <nav class="links" aria-label="Main"><a href="../fleet/">Fleet</a><a href="../services/">Services</a><a href="../destinations/">Destinations</a><a href="../about/">About</a></nav>
+  <a class="btn btn-amber nav-cta" href="../contact/#book">Book a night flight</a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><span class="sr">Menu</span><i></i><i></i></button>
+</header>
+<div class="menu" id="menu" hidden>
+  <nav aria-label="Mobile">
+    <a href="../">Home</a><a href="../fleet/">Fleet</a><a href="../services/">Services</a><a href="../destinations/">Destinations</a><a href="../about/">About</a>
+    <a href="../contact/#book" class="menu-book">Book a night flight</a>
+  </nav>
+</div>
+<main id="main">
+<section class="book book-page" id="book" aria-labelledby="book-title">
+  <picture>
+    <source media="(max-width: 699px)" srcset="../assets/img/runway-tall-600.webp 600w, ../assets/img/runway-tall-1000.webp 1000w" sizes="100vw">
+    <img class="book-img" src="../assets/img/runway-2400.webp" srcset="../assets/img/runway-1200.webp 1200w, ../assets/img/runway-2400.webp 2400w" sizes="100vw" alt="Runway edge lights at night with an aircraft's landing light approaching in the distance." fetchpriority="high">
+  </picture>
+  <div class="book-shade" aria-hidden="true"></div>
+  <div class="book-inner">
+    <div class="book-copy">
+      <p class="eyebrow">Book</p>
+      <h1 id="book-title" class="h2 h2-xl">Land before<br>the city wakes.</h1>
+      <p class="lede">Choose a route and a night. We hold nothing and charge nothing at this step.</p>
+    </div>
+
+    <form class="booker" id="booker" novalidate>
+      <div class="step" data-step="1">
+        <div class="field">
+          <label for="f-route">Route</label>
+          <select id="f-route" name="route" required aria-describedby="e-route">
+            <option value="">Choose a route</option>
+            <option value="PR1">PR 1 · New York JFK → London LHR</option><option value="PR3">PR 3 · Los Angeles LAX → Tokyo HND</option><option value="PR5">PR 5 · Dubai DXB → Singapore SIN</option><option value="PR7">PR 7 · San Francisco SFO → Sydney SYD</option><option value="PR9">PR 9 · London LHR → Johannesburg JNB</option><option value="PR11">PR 11 · Miami MIA → São Paulo GRU</option>
+          </select>
+          <p class="err" id="e-route" hidden>Choose a route.</p>
+        </div>
+        <div class="row">
+          <div class="field">
+            <label for="f-date">Night of departure</label>
+            <input id="f-date" name="date" type="date" required aria-describedby="e-date">
+            <p class="err" id="e-date" hidden>Pick a date from today on.</p>
+          </div>
+          <div class="field">
+            <label for="f-guests">Guests</label>
+            <select id="f-guests" name="guests">
+              <option>1</option><option>2</option><option>3</option><option>4</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn btn-amber btn-block" type="submit">Check this night</button>
+      </div>
+
+      <div class="step" data-step="2" hidden>
+        <div class="ticket" aria-live="polite">
+          <p class="t-code" id="t-code"></p>
+          <p class="t-pair" id="t-pair"></p>
+          <p class="t-meta" id="t-meta"></p>
+        </div>
+        <div class="field">
+          <label for="f-name">Full name</label>
+          <input id="f-name" name="name" autocomplete="name" required aria-describedby="e-name">
+          <p class="err" id="e-name" hidden>Enter your name as it appears on your passport.</p>
+        </div>
+        <div class="field">
+          <label for="f-email">Email</label>
+          <input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="e-email">
+          <p class="err" id="e-email" hidden>Enter an email address we can reply to.</p>
+        </div>
+        <div class="row row-btns">
+          <button class="btn btn-ghost" type="button" data-back>Change</button>
+          <button class="btn btn-amber" type="submit">Request these suites</button>
+        </div>
+      </div>
+
+      <div class="step done" data-step="3" hidden tabindex="-1">
+        <p class="t-code">Request ready</p>
+        <p class="done-text" id="done-text"></p>
+        <p class="done-note">This is a concept site, so nothing was sent and no seat is held. On launch, this step hands the request to reservations and you get a fare by email.</p>
+        <button class="btn btn-ghost" type="button" data-restart>Plan another night</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section class="paper charter" id="charter" aria-labelledby="charter-title">
+  <div class="charter-copy">
+    <p class="eyebrow">Charter</p>
+    <h2 id="charter-title" class="h2">The whole aircraft,<br>for one night.</h2>
+    <p class="lede">Tell us roughly where, when and how many. A charter quote depends on the city pair, the night and the airports' slot rules, so we answer each one by hand.</p>
+    <dl class="contact-lines">
+      <div><dt>Reservations</dt><dd>reservations@predator-airlines.example</dd></div>
+      <div><dt>Charter</dt><dd>charter@predator-airlines.example</dd></div>
+    </dl>
+    <p class="source">Example addresses on a reserved domain. They do not receive mail.</p>
+  </div>
+  <form class="charter-form" id="charter-form" novalidate>
+    <div class="cf-fields">
+      <div class="field"><label for="c-name">Your name</label><input id="c-name" autocomplete="name" required aria-describedby="ce-name"><p class="err" id="ce-name" hidden>Enter your name.</p></div>
+      <div class="field"><label for="c-email">Email</label><input id="c-email" type="email" autocomplete="email" required aria-describedby="ce-email"><p class="err" id="ce-email" hidden>Enter an email address we can reply to.</p></div>
+      <div class="row2">
+        <div class="field"><label for="c-from">From</label><input id="c-from" placeholder="City or airport" required aria-describedby="ce-from"><p class="err" id="ce-from" hidden>Where does the night start?</p></div>
+        <div class="field"><label for="c-to">To</label><input id="c-to" placeholder="City or airport" required aria-describedby="ce-to"><p class="err" id="ce-to" hidden>Where should it end?</p></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label for="c-month">Month</label><input id="c-month" type="month" required aria-describedby="ce-month"><p class="err" id="ce-month" hidden>Pick a month from this one on.</p></div>
+        <div class="field"><label for="c-size">Guests</label><input id="c-size" type="number" inputmode="numeric" min="1" max="46" required aria-describedby="ce-size"><p class="err" id="ce-size" hidden>Between 1 and 46 guests.</p></div>
+      </div>
+      <div class="field"><label for="c-notes">Anything else <span class="opt">optional</span></label><textarea id="c-notes" rows="3"></textarea></div>
+      <button class="btn btn-ink btn-block" type="submit">Request a quote</button>
+    </div>
+    <div class="cf-done" hidden tabindex="-1">
+      <p class="t-code">Quote request ready</p>
+      <p class="done-text" id="cf-done-text"></p>
+      <p class="done-note">Concept site: nothing was sent. On launch, the charter desk replies by email with a price and the slot options for that night.</p>
+      <button class="btn btn-ghost-ink" type="button" data-cf-restart>Start again</button>
+    </div>
+  </form>
+</section>
+</main>
+<footer class="foot">
+  <div class="foot-top">
+    <a class="brand" href="../" aria-label="Predator Airlines, home"><svg class="mark" viewBox="0 0 40 24" aria-hidden="true"><path d="M1 12C8 2.5 32 2.5 39 12 32 21.5 8 21.5 1 12Z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M20 4.2c2.1 2.3 2.1 13.3 0 15.6-2.1-2.3-2.1-13.3 0-15.6Z" fill="var(--amber)"/></svg><span>Predator</span></a>
+    <nav class="foot-links" aria-label="Footer"><a href="../fleet/">Fleet</a><a href="../services/">Services</a><a href="../destinations/">Destinations</a><a href="../about/">About</a><a href="../contact/">Contact</a></nav>
+  </div>
+  <p class="foot-note">Predator Airlines is a fictional airline and this is a concept website. Schedules, suites, services and the booking flow are illustrative. Aircraft figures are Airbus's published A350-1000 data. <a href="../about/#credits">Photo credits</a></p>
+</footer>
+<script type="application/json" id="routes-data">{"PR1": {"code": "PR 1", "pair": "New York JFK → London LHR", "dep": "21:30", "arr": "09:25", "plus": 1, "dur": "6 h 55 m"}, "PR3": {"code": "PR 3", "pair": "Los Angeles LAX → Tokyo HND", "dep": "23:40", "arr": "04:30", "plus": 2, "dur": "11 h 50 m"}, "PR5": {"code": "PR 5", "pair": "Dubai DXB → Singapore SIN", "dep": "22:10", "arr": "09:30", "plus": 1, "dur": "7 h 20 m"}, "PR7": {"code": "PR 7", "pair": "San Francisco SFO → Sydney SYD", "dep": "22:50", "arr": "08:35", "plus": 2, "dur": "14 h 45 m"}, "PR9": {"code": "PR 9", "pair": "London LHR → Johannesburg JNB", "dep": "21:15", "arr": "10:20", "plus": 1, "dur": "11 h 05 m"}, "PR11": {"code": "PR 11", "pair": "Miami MIA → São Paulo GRU", "dep": "22:40", "arr": "09:00", "plus": 1, "dur": "8 h 20 m"}}</script>
+<script src="../assets/vendor/gsap.min.js" defer></script>
+<script src="../assets/vendor/ScrollTrigger.min.js" defer></script>
+<script src="../assets/vendor/lenis.min.js" defer></script>
+<script src="../app.js" defer></script>
+</body>
+</html>
