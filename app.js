@@ -15,6 +15,20 @@
     PR11: { code: "PR 11", pair: "Miami MIA → São Paulo GRU", dep: "22:40", dur: "8 h 20 m" },
   };
 
+  /* ---------- Hero name spans the column exactly ---------- */
+  const title = $(".hero-title");
+  const fitTitle = () => {
+    title.style.fontSize = "";
+    const fs = parseFloat(getComputedStyle(title).fontSize);
+    const letters = title.children;
+    const used = letters[letters.length - 1].getBoundingClientRect().right - letters[0].getBoundingClientRect().left;
+    title.style.fontSize = (fs * title.clientWidth / used) * 0.99 + "px";
+  };
+  fitTitle();
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(fitTitle);
+  let fitTimer;
+  addEventListener("resize", () => { clearTimeout(fitTimer); fitTimer = setTimeout(fitTitle, 120); });
+
   /* ---------- Menu ---------- */
   const menuBtn = $(".menu-btn");
   const menu = $("#menu");
@@ -50,6 +64,7 @@
     gsap.registerPlugin(ST);
     if (window.Lenis) {
       lenis = new window.Lenis({ duration: 1.15, smoothWheel: true });
+      window.__lenis = lenis; // lets the headless QA script jump straight to a scroll position
       lenis.on("scroll", ST.update);
       gsap.ticker.add((t) => lenis.raf(t * 1000));
       gsap.ticker.lagSmoothing(0);

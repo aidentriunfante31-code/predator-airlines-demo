@@ -196,13 +196,32 @@ button, input, select { font: inherit; color: inherit; }
   overflow: hidden;
   background: var(--night);
 }
-.hero picture, .hero-img { position: absolute; inset: 0; width: 100%; height: 100%; }
-.hero-img { object-fit: cover; object-position: 50% 30%; transform-origin: 50% 40%; }
+/* The photo's sky is pure black, so the moon is placed, not stretched: it hangs upper right and the page's
+   own night does the rest. The title then crosses only the moon's lower rim, where the plane is clear of it. */
+.hero picture { position: absolute; inset: 0; overflow: hidden; }
+.hero-img {
+  position: absolute;
+  top: -7vh;
+  right: -4vw;
+  width: min(86vw, calc(118vh * 1.92));
+  max-width: none;
+  height: auto;
+  transform-origin: 60% 40%;
+}
 .hero-shade {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(180deg, rgba(6, 6, 7, 0.55) 0%, rgba(6, 6, 7, 0) 22%, rgba(6, 6, 7, 0) 52%, rgba(6, 6, 7, 0.92) 100%);
+    linear-gradient(180deg, rgba(6, 6, 7, 0.6) 0%, rgba(6, 6, 7, 0) 18%, rgba(6, 6, 7, 0) 50%, rgba(6, 6, 7, 0.9) 82%),
+    linear-gradient(90deg, var(--night) 0%, rgba(6, 6, 7, 0) 22%);
+}
+@media (min-width: 700px) and (max-width: 1100px) and (orientation: portrait) {
+  .hero-img { top: 6vh; left: -6vw; right: auto; width: 112vw; }
+  .hero-shade { background: linear-gradient(180deg, var(--night) 0%, rgba(6, 6, 7, 0.15) 18%, rgba(6, 6, 7, 0) 40%, rgba(6, 6, 7, 0.6) 58%, var(--night) 72%); }
+}
+@media (max-width: 699px) {
+  .hero-img { top: 9vh; left: -8vw; right: auto; width: 124vw; }
+  .hero-shade { background: linear-gradient(180deg, var(--night) 0%, rgba(6, 6, 7, 0.2) 22%, rgba(6, 6, 7, 0) 36%, rgba(6, 6, 7, 0.55) 50%, var(--night) 64%); }
 }
 .hero-inner {
   position: relative;
@@ -215,12 +234,11 @@ button, input, select { font: inherit; color: inherit; }
   margin-top: auto;
   font-stretch: 125%;
   font-weight: 800;
-  font-size: clamp(3.4rem, 15.4vw, 17.5rem);
+  font-size: 12vw; /* app.js fits this exactly to the column width */
   line-height: 0.8;
   letter-spacing: -0.045em;
   text-transform: uppercase;
-  display: flex;
-  justify-content: space-between;
+  white-space: nowrap;
   overflow: hidden;
   padding: 0.06em 0 0.02em;
   mix-blend-mode: difference;
@@ -293,22 +311,28 @@ button, input, select { font: inherit; color: inherit; }
     padding: 70px 0 70px var(--pad);
     overflow: hidden;
   }
-  .js-pin .night-head { flex: 0 0 min(30vw, 480px); }
-  .js-pin .night-track { display: flex; gap: 5vw; margin: 0; padding-right: var(--pad); }
-  .js-pin .stop { flex: 0 0 clamp(300px, 25vw, 400px); }
-  .js-pin .stop:nth-child(even) { transform: translateY(9vh); }
-  .js-pin .stop:nth-child(odd) { transform: translateY(-5vh); }
-  .js-pin .stop figure { aspect-ratio: 4 / 5; }
+  .js-pin .night-head { flex: 0 0 min(32vw, 500px); }
+  .js-pin .night-head .h2 { font-size: clamp(2.1rem, 3.5vw, 3.6rem); }
+  .js-pin .night-track { display: flex; gap: 4.5vw; margin: 0; padding-right: var(--pad); }
+  .js-pin .stop { flex: 0 0 clamp(270px, 21vw, 340px); }
+  .js-pin .stop:nth-child(even) { transform: translateY(5vh); }
+  .js-pin .stop:nth-child(odd) { transform: translateY(-4vh); }
+  .js-pin .stop figure { aspect-ratio: 1; }
+  .js-pin .stop time { font-size: clamp(3rem, 4.6vw, 4.6rem); }
   .js-pin .night-pin::after {
     content: "";
     position: absolute;
     left: var(--pad);
     right: var(--pad);
-    bottom: 40px;
+    bottom: 26px;
     height: 1px;
     background: linear-gradient(90deg, var(--amber) calc(var(--p, 0) * 100%), var(--line) 0);
   }
   .night-track { grid-template-columns: repeat(3, 1fr); }
+}
+@media (min-width: 600px) and (max-width: 899px) {
+  .night-track { grid-template-columns: 1fr 1fr; gap: 56px 28px; }
+  .stop:nth-child(even) { margin-top: 56px; }
 }
 
 /* Suite */
@@ -329,7 +353,7 @@ button, input, select { font: inherit; color: inherit; }
 /* Fleet */
 .fleet { position: relative; border-top: 1px solid var(--line); }
 .fleet-plate { position: relative; height: clamp(420px, 92vh, 980px); overflow: hidden; }
-.fleet-plate img { width: 100%; height: 100%; object-fit: cover; object-position: 45% 50%; transform-origin: 40% 50%; }
+.fleet-plate img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; transform-origin: 45% 45%; }
 .fleet-plate::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(6, 6, 7, 0) 45%, var(--night) 98%); }
 .fleet-body {
   position: relative;
@@ -398,9 +422,11 @@ button, input, select { font: inherit; color: inherit; }
 .route .dep { grid-area: dep; }
 .route .dur { grid-area: dur; font-variant-numeric: tabular-nums; }
 @media (min-width: 900px) {
-  .routes { display: grid; grid-template-columns: minmax(260px, 30vw) 1fr; column-gap: 6vw; }
+  .routes { display: grid; grid-template-columns: minmax(260px, 28vw) 1fr; column-gap: 5vw; align-items: start; }
+  .routes-head { position: sticky; top: 110px; }
   .route-list { margin-top: 0; }
-  .route { grid-template-columns: 5rem 1fr 9rem 6.5rem; grid-template-areas: "code pair dep dur"; padding: 30px 0; }
+  .route { grid-template-columns: 4.5rem 1fr 8.5rem 6rem; grid-template-areas: "code pair dep dur"; padding: 30px 0; }
+  .route .pair { font-stretch: 106%; font-size: clamp(1.2rem, 1.75vw, 1.85rem); white-space: nowrap; }
   .route .dur { text-align: right; }
 }
 
