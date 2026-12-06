@@ -1,0 +1,87 @@
+/* Button kit v1 (studio/kit). Brand it with the custom properties on .btn and each variant:
+   --btn-bg / --btn-fg (rest), --btn-fill / --btn-fill-fg (bloom), --btn-line (border), --btn-r (radius),
+   --btn-ico-bg / --btn-ico-fg (arrow disc at rest). */
+.btn {
+  --x: 50%; --y: 50%;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  background: var(--btn-bg, transparent);
+  color: var(--btn-fg, inherit);
+  border: 1px solid var(--btn-line, transparent);
+  border-radius: var(--btn-r, 999px);
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+  transition: color 0.45s var(--btn-ease), border-color 0.45s var(--btn-ease), scale 0.35s var(--btn-ease), box-shadow 0.45s var(--btn-ease);
+  --btn-ease: cubic-bezier(0.2, 0.7, 0.1, 1);
+}
+.btn-fill {
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  background: var(--btn-fill, currentColor);
+  clip-path: circle(0% at var(--x) var(--y));
+  transition: clip-path 0.7s var(--btn-ease);
+  pointer-events: none;
+}
+.btn-label { position: relative; display: inline-block; overflow: hidden; white-space: nowrap; line-height: 1.5; padding-block: 0.1em; vertical-align: middle; }
+.btn .bw { display: inline-block; white-space: nowrap; }
+.btn .bc {
+  display: inline-block;
+  text-shadow: 0 1.5em currentColor;
+  transition: transform 0.55s var(--btn-ease) calc(var(--i) * 16ms);
+}
+.btn-ico {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 30px; height: 30px;
+  margin-right: -10px;
+  border-radius: var(--btn-ico-r, 50%);
+  background: var(--btn-ico-bg, currentColor);
+  color: var(--btn-ico-fg, var(--btn-bg));
+  overflow: hidden;
+  transition: background-color 0.45s var(--btn-ease), color 0.45s var(--btn-ease), scale 0.45s var(--btn-ease);
+}
+.btn-ico i { position: absolute; inset: 0; display: grid; place-items: center; transition: transform 0.55s var(--btn-ease); }
+.btn-ico i + i { transform: translateX(-130%); }
+.btn-ico svg { width: 13px; height: 13px; }
+.btn::after { /* glint */
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.55) 50%, transparent 65%);
+  transform: translateX(-120%);
+  pointer-events: none;
+}
+.btn.is-seen[data-glint]::after { animation: btn-glint 1.4s var(--btn-ease) 0.3s 1 both; }
+@keyframes btn-glint { to { transform: translateX(120%); } }
+
+@media (hover: hover) {
+  .btn:hover { color: var(--btn-fill-fg); border-color: var(--btn-fill); }
+  .btn:hover .btn-fill { clip-path: circle(150% at var(--x) var(--y)); }
+  .btn:hover .bc { transform: translateY(-1.5em); }
+  .btn:hover .btn-ico { background: var(--btn-fill-fg); color: var(--btn-fill); scale: 1.08; }
+  .btn:hover .btn-ico i:first-child { transform: translateX(130%); }
+  .btn:hover .btn-ico i + i { transform: translateX(0); }
+}
+.btn:focus-visible { outline: 2px solid var(--btn-focus, currentColor); outline-offset: 4px; color: var(--btn-fill-fg); }
+.btn:focus-visible .btn-fill { clip-path: circle(150% at 50% 50%); }
+.btn:active { scale: 0.965; }
+.btn.is-press { color: var(--btn-fill-fg); }
+.btn.is-press .btn-fill { clip-path: circle(150% at var(--x) var(--y)); transition-duration: 0.5s; }
+.btn.is-press .btn-ico { background: var(--btn-fill-fg); color: var(--btn-fill); }
+.btn.is-press .btn-ico i:first-child { transform: translateX(130%); }
+.btn.is-press .btn-ico i + i { transform: translateX(0); }
+@media (prefers-reduced-motion: reduce) {
+  .btn, .btn-fill, .btn .bc, .btn-ico, .btn-ico i { transition-duration: 0.01ms !important; transition-delay: 0s !important; }
+  .btn::after { display: none; }
+}

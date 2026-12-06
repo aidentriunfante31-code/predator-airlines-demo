@@ -16,6 +16,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/archivo-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/btn.css">
 <link rel="stylesheet" href="../styles.css">
 <script>try{var s=sessionStorage,d=document.documentElement;if(s.getItem("pa-pt")){d.classList.add("pt-arrive","no-intro");s.removeItem("pa-pt")}}catch(e){}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://aidentriunfante31-code.github.io/predator-airlines-demo/"}, {"@type": "ListItem", "position": 2, "name": "Contact", "item": "https://aidentriunfante31-code.github.io/predator-airlines-demo/contact/"}]}</script>
@@ -73,7 +74,7 @@
             </select>
           </div>
         </div>
-        <button class="btn btn-amber btn-block" type="submit">Check this night</button>
+        <button class="btn btn-amber btn-block" data-glint type="submit">Check this night</button>
       </div>
 
       <div class="step" data-step="2" hidden>
@@ -93,8 +94,8 @@
           <p class="err" id="e-email" hidden>Enter an email address we can reply to.</p>
         </div>
         <div class="row row-btns">
-          <button class="btn btn-ghost" type="button" data-back>Change</button>
-          <button class="btn btn-amber" type="submit">Request these suites</button>
+          <button class="btn btn-ghost" type="button" data-no-ico data-back>Change</button>
+          <button class="btn btn-amber" data-glint type="submit">Request these suites</button>
         </div>
       </div>
 
@@ -102,7 +103,7 @@
         <p class="t-code">Request ready</p>
         <p class="done-text" id="done-text"></p>
         <p class="done-note">This is a concept site, so nothing was sent and no seat is held. On launch, this step hands the request to reservations and you get a fare by email.</p>
-        <button class="btn btn-ghost" type="button" data-restart>Plan another night</button>
+        <button class="btn btn-ghost" type="button" data-no-ico data-restart>Plan another night</button>
       </div>
     </form>
   </div>
@@ -138,7 +139,7 @@
       <p class="t-code">Quote request ready</p>
       <p class="done-text" id="cf-done-text"></p>
       <p class="done-note">Concept site: nothing was sent. On launch, the charter desk replies by email with a price and the slot options for that night.</p>
-      <button class="btn btn-ghost-ink" type="button" data-cf-restart>Start again</button>
+      <button class="btn btn-ghost-ink" type="button" data-no-ico data-cf-restart>Start again</button>
     </div>
   </form>
 </section>
@@ -154,6 +155,7 @@
 <script src="../assets/vendor/gsap.min.js" defer></script>
 <script src="../assets/vendor/ScrollTrigger.min.js" defer></script>
 <script src="../assets/vendor/lenis.min.js" defer></script>
+<script src="../assets/btn.js" defer></script>
 <script src="../app.js" defer></script>
 </body>
 </html>

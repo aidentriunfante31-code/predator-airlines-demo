@@ -18,6 +18,7 @@
 <link rel="preload" href="./assets/fonts/archivo-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="./assets/img/moon-2400.webp" media="(min-width: 700px)">
 <link rel="preload" as="image" href="./assets/img/moon-tall-1200.webp" media="(max-width: 699px)">
+<link rel="stylesheet" href="./assets/btn.css">
 <link rel="stylesheet" href="./styles.css">
 <script>try{var s=sessionStorage,d=document.documentElement;if(s.getItem("pa-intro"))d.classList.add("no-intro");s.setItem("pa-intro","1");if(s.getItem("pa-pt")){d.classList.add("pt-arrive","no-intro");s.removeItem("pa-pt")}}catch(e){}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Predator Airlines", "url": "https://aidentriunfante31-code.github.io/predator-airlines-demo/", "description": "Concept website for a fictional overnight airline."}</script>
@@ -53,8 +54,8 @@
     <div class="hero-foot">
       <p class="hero-lede">Every flight leaves after dark. Every seat is a suite with a door. You sleep through the crossing and land before the city wakes.</p>
       <div class="hero-actions">
-        <a class="btn btn-amber" href="./contact/#book">Find a night flight</a>
-        <a class="btn btn-ghost" href="#arrival">Watch it arrive</a>
+        <a class="btn btn-amber" data-glint href="./contact/#book">Find a night flight</a>
+        <a class="btn btn-ghost" href="#arrival" data-ico="down">Watch it arrive</a>
       </div>
     </div>
     <ul class="hero-facts" aria-label="At a glance">
@@ -209,7 +210,7 @@
   </picture>
   <div class="cta-inner">
     <h2 id="cta-title" class="h2 h2-xl">Land before<br>the city wakes.</h2>
-    <div class="cta-actions"><a class="btn btn-amber" href="./contact/#book">Book a night flight</a><a class="btn btn-ghost" href="./contact/#charter">Charter the aircraft</a></div>
+    <div class="cta-actions"><a class="btn btn-amber" data-glint href="./contact/#book">Book a night flight</a><a class="btn btn-ghost" href="./contact/#charter">Charter the aircraft</a></div>
   </div>
 </section>
 </main>
@@ -224,6 +225,7 @@
 <script src="./assets/vendor/gsap.min.js" defer></script>
 <script src="./assets/vendor/ScrollTrigger.min.js" defer></script>
 <script src="./assets/vendor/lenis.min.js" defer></script>
+<script src="./assets/btn.js" defer></script>
 <script src="./app.js" defer></script>
 </body>
 </html>

@@ -101,16 +101,24 @@
     };
     draw();
     let starTimer;
-    addEventListener("resize", () => { clearTimeout(starTimer); starTimer = setTimeout(draw, 200); });
+    let starW = innerWidth;
+    // Only redraw for a real width change, not the phone address bar sliding in and out.
+    addEventListener("resize", () => { if (innerWidth === starW) return; starW = innerWidth; clearTimeout(starTimer); starTimer = setTimeout(draw, 200); });
   }
+
+  const setText = (b, str) => (window.btnKit ? window.btnKit.text(b, str) : (b.textContent = str));
 
   /* ---------- Smooth scroll and choreography ---------- */
   if (!motion) {
     doc.classList.add("no-anim");
   } else {
     gsap.registerPlugin(ST);
+    // Phones: the address bar showing and hiding resizes the viewport; don't re-measure every pinned scene for it.
+    ST.config({ ignoreMobileResize: true });
     if (window.Lenis) {
-      lenis = new window.Lenis({ duration: 1.15, smoothWheel: true });
+      // syncTouch runs finger scrolling through the same smoothing as the wheel, so pinned scenes and scrubbed
+      // animations move in step with the finger instead of trailing native momentum scroll.
+      lenis = new window.Lenis({ duration: 1.15, smoothWheel: true, syncTouch: true, syncTouchLerp: 0.09, touchInertiaMultiplier: 28, allowNestedScroll: true });
       window.__lenis = lenis; // lets the headless QA script jump straight to a scroll position
       lenis.on("scroll", ST.update);
       gsap.ticker.add((t) => lenis.raf(t * 1000));
@@ -293,7 +301,7 @@
       $(".sp-amen", live).innerHTML = t.amen.map((a) => `<li>${a}</li>`).join("");
       $(".sp-specs", live).innerHTML = t.specs.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("");
       status.textContent = `Suite ${id} selected: ${t.name}, row ${r}, ${where(r, LETTERS[l], current.dataset.kind).toLowerCase()}.`;
-      viewBtn.textContent = current.dataset.kind === "pair" ? (view.hidden ? "See the view from here" : "Hide the view") : (view.hidden ? "Look out of the window" : "Close the window");
+      setText(viewBtn, current.dataset.kind === "pair" ? (view.hidden ? "See the view from here" : "Hide the view") : (view.hidden ? "Look out of the window" : "Close the window"));
       if (!view.hidden) renderView();
       if (!reduced) { live.classList.remove("swap"); void live.offsetWidth; live.classList.add("swap"); }
     };
