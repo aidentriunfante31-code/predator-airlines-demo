@@ -279,6 +279,11 @@ button, input, select, textarea { font: inherit; color: inherit; }
   max-width: none;
   height: auto;
   transform-origin: 60% 40%;
+  /* the photo's black is not quite the page's black: fade its own edges so no rectangle shows */
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 16%), linear-gradient(0deg, transparent, #000 18%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(90deg, transparent, #000 16%), linear-gradient(0deg, transparent, #000 18%);
+  mask-composite: intersect;
 }
 .hero-shade {
   position: absolute;
